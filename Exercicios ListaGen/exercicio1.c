@@ -1,34 +1,37 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "listagen.h"
 
-struct noLista{
-    ListaGen *tail;
-    ListaGen *head;
+//Exercicio 1 - ordenar os atomos de cada sublista
+//as sublistas ficam onde estao, so os atomos trocam de lugar
+
+void ordenar(ListaGen *l){
+	ListaGen *a, *b;
+	char aux[8];
+	
+	for(a=l; !nula(a); a=tail(a)){
+		if(atomo(head(a))){
+			for(b=tail(a); !nula(b); b=tail(b)){
+				if(atomo(head(b)) && strcmp(head(a)->no.info, head(b)->no.info) > 0){
+					strcpy(aux, head(a)->no.info);
+					strcpy(head(a)->no.info, head(b)->no.info);
+					strcpy(head(b)->no.info, aux);
+				}
+			}
+		}
+		else
+			ordenar(head(a));
+	}
 }
-
-union info{
-    char info[8];
-    struct noLista lista;
-}
-
-struct ListaGen{
-    char terminal;
-    union info no;
-}
-
-void ListaGen_Init(ListaGen **L){
-    *L=NULL;
-}
-
-void 
-asd
-typedef struct ListaGen ListaGen;
 
 int main(){
-    ListaGen *l = (ListaGen *)malloc(sizeof(ListaGen));
-
-
-
-    return 0;
+	ListaGen *l;
+	
+	ListaGen_Init(&l);
+	lerLista(&l);
+	ordenar(l);
+	printf("Ordenada: ");
+	exibir(l);
+	printf("\n");
+	destroi(&l);
+	
+	return 0;
 }
