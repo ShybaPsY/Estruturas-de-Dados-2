@@ -34,12 +34,12 @@ void dequeue(Caixa **f, int *info){
 	Caixa *aux;
 	
 	if(*f == NULL){
-		info = -1;
+		*info = -1;
 	}
 	else{
 		aux = *f;
-		*f = *f->prox;
-		info = aux->info;
+		*f = (*f)->prox;
+		*info = aux->info;
 		free(aux);
 	}
 }
@@ -47,36 +47,3 @@ void dequeue(Caixa **f, int *info){
 char isEmpty(Caixa *f){
 	return f==NULL;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
